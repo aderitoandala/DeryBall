@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b13">
+  <title>DeryBall - Jogo de Grandes Penalidades</title>
+  <meta name="description" content="Desafia o guarda-redes no DeryBall. Escolhe as equipas, aponta os remates e tenta defender numa disputa de grandes penalidades.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DeryBall - Jogo de Grandes Penalidades">
+  <meta property="og:description" content="Escolhe as equipas, aponta os remates e tenta defender numa disputa de grandes penalidades.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="DeryBall - Jogo de Grandes Penalidades">
+  <meta name="twitter:description" content="Desafia o guarda-redes numa disputa de grandes penalidades.">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-mark">D</span>
+        <span>Dery<span class="brand-light">Ball</span></span>
+      </a>
+
+      <div class="match-label">
+        <span class="live-dot"></span>
+        GRANDES PENALIDADES
+      </div>
+
+      <button id="muteBtn" class="icon-button" type="button" aria-label="Silenciar som" aria-pressed="false">🔊</button>
+      <button id="restartBtn" class="icon-button" aria-label="Recomeçar jogo">↻</button>
+    </header>
+
+    <!-- Escolha das equipas -->
+    <section id="setup" class="setup-screen">
+      <div class="setup-copy">
+        <p class="eyebrow">É TUDO OU NADA</p>
+        <h1>Decide o<br><span>jogo.</span></h1>
+        <p class="setup-subtitle">
+          Escolhe as equipas e vai para a marca dos onze metros.
+        </p>
+      </div>
+
+      <div class="team-pickers">
+        <label class="team-picker">
+          <span>A TUA EQUIPA</span>
+          <select id="homeTeam"></select>
+          <span id="homeBadge" class="team-badge">BB</span>
+        </label>
+
+        <div class="versus">VS</div>
+
+        <label class="team-picker">
+          <span>ADVERSÁRIO</span>
+          <select id="awayTeam"></select>
+          <span id="awayBadge" class="team-badge away-badge">CDS</span>
+        </label>
+      </div>
+
+      <button id="startBtn" class="primary-button">
+        COMEÇAR JOGO <span>→</span>
+      </button>
+
+      <p class="micro-copy">
+        5 remates por equipa · Morte súbita se houver empate
+      </p>
+
+      <button id="installBtn" class="install-button hidden" type="button">
+        Instalar aplicação
+      </button>
+      <p id="installHelp" class="install-help hidden" role="status"></p>
+    </section>
+
+    <!-- Campo de jogo -->
+    <section id="game" class="game-screen hidden">
+      <div class="scorebar">
+        <div class="score-team">
+          <span id="homeMiniBadge" class="mini-badge">BB</span>
+          <span id="homeShortName">CASA</span>
+        </div>
+
+        <div class="score">
+          <span id="homeScore">0</span>
+          <span class="score-dash">:</span>
+          <span id="awayScore">0</span>
+          <small id="roundLabel">PEN. 1 / 5</small>
+        </div>
+
+        <div class="score-team away-score-team">
+          <span id="awayShortName">FORA</span>
+          <span id="awayMiniBadge" class="mini-badge">CDS</span>
+        </div>
+      </div>
+
+      <div class="status-line">
+        <span id="turnPill" class="turn-pill">A TUA VEZ</span>
+        <span id="instruction">Arrasta a bola para rematar</span>
+      </div>
+
+      <div class="arena">
+        <div class="stadium-glow"></div>
+        <div class="crowd"></div>
+
+        <div class="pitch">
+          <div class="pitch-stripe stripe-one"></div>
+          <div class="pitch-stripe stripe-two"></div>
+          <div class="pitch-stripe stripe-three"></div>
+
+          <div class="penalty-box"></div>
+          <div class="six-yard-box"></div>
+          <div class="penalty-spot"></div>
+
+          <div class="goal">
+            <div class="net"></div>
+            <div class="goal-post post-left"></div>
+            <div class="goal-post post-right"></div>
+            <div class="goal-bar"></div>
+          </div>
+
+          <!-- Guarda-redes -->
+          <div id="keeper" class="keeper">
+            <div class="keeper-head"></div>
+            <div class="keeper-body"></div>
+            <div class="keeper-arm arm-left"></div>
+            <div class="keeper-arm arm-right"></div>
+            <div class="keeper-glove glove-left"></div>
+            <div class="keeper-glove glove-right"></div>
+            <div class="keeper-leg leg-left"></div>
+            <div class="keeper-leg leg-right"></div>
+          </div>
+
+          <!-- Jogador que remata -->
+          <div id="shooter" class="shooter">
+            <div class="player-head"></div>
+            <div class="player-body"></div>
+            <div class="player-arm player-arm-left"></div>
+            <div class="player-arm player-arm-right"></div>
+            <div class="player-leg player-leg-left"></div>
+            <div class="player-leg player-leg-right"></div>
+          </div>
+
+          <!-- Luvas controladas pelo utilizador -->
+          <div id="gloveTarget" class="glove-target" role="button" aria-label="Arrasta as luvas para defender">
+            🧤
+          </div>
+
+          <!-- Bola controlada pelo utilizador -->
+          <div id="ball" class="ball" role="button" aria-label="Arrasta a bola para rematar">
+            <span></span>
+          </div>
+
+          <div id="aimLine" class="aim-line hidden"></div>
+          <div id="shotZones" class="shot-zones hidden" aria-hidden="true">
+            <span data-zone="top-left"></span>
+            <span data-zone="top-center"></span>
+            <span data-zone="top-right"></span>
+            <span data-zone="middle-left"></span>
+            <span data-zone="middle-center"></span>
+            <span data-zone="middle-right"></span>
+            <span data-zone="bottom-left"></span>
+            <span data-zone="bottom-center"></span>
+            <span data-zone="bottom-right"></span>
+          </div>
+          <div id="feedback" class="feedback hidden"></div>
+        </div>
+      </div>
+
+      <div class="game-bottom">
+        <div id="kickDots" class="kick-dots"></div>
+
+        <button id="actionBtn" class="primary-button action-button">
+          REMATAR <span>↗</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Resultado final -->
+    <section id="resultScreen" class="result-screen hidden">
+      <div id="resultIcon" class="result-icon">🏆</div>
+      <p class="eyebrow">FIM DO JOGO</p>
+      <h2 id="resultTitle">Vitória!</h2>
+
+      <div class="result-score">
+        <span id="finalHomeScore">0</span>
+        <span>:</span>
+        <span id="finalAwayScore">0</span>
+      </div>
+
+      <p id="resultText">Grande jogo.</p>
+
+      <button id="playAgainBtn" class="primary-button">
+        JOGAR NOVAMENTE <span>↻</span>
+      </button>
+    </section>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+  </main>
+
+  <audio id="menuMusic" src="assets/audio/menu.mp3" loop preload="auto" muted autoplay hidden></audio>
+  <audio id="resultMusic" src="assets/audio/resultado.mp3" loop preload="auto" muted hidden></audio>
+</body>
+
+</html>
