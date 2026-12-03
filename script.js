@@ -1,18 +1,18 @@
 const CLUBS = [
-  { name: "Black Bulls", short: "BB", color: "#202a32", text: "#ffffff" },
-  { name: "Costa do Sol", short: "CDS", color: "#e5c43d", text: "#1a2619" },
-  { name: "Ferroviário de Maputo", short: "FM", color: "#e34b45", text: "#ffffff" },
-  { name: "Ferroviário da Beira", short: "FB", color: "#f0d33d", text: "#1a2619" },
-  { name: "Ferroviário de Nampula", short: "FN", color: "#e64b45", text: "#ffffff" },
-  { name: "Ferroviário de Nacala", short: "FNA", color: "#df5149", text: "#ffffff" },
-  { name: "Ferroviário de Lichinga", short: "FL", color: "#e8cc42", text: "#1a2619" },
-  { name: "UD Songo", short: "UDS", color: "#2b8a56", text: "#ffffff" },
-  { name: "Liga Desportiva de Sofala", short: "LDS", color: "#e9c83f", text: "#1a2619" },
-  { name: "AD Vilankulo", short: "ADV", color: "#2c78be", text: "#ffffff" },
-  { name: "AD Pemba", short: "ADP", color: "#2b8a56", text: "#ffffff" },
-  { name: "Chingale de Tete", short: "CHT", color: "#e4c83f", text: "#172318" },
-  { name: "Maxaquene", short: "MAX", color: "#347cc1", text: "#ffffff" },
-  { name: "Baía de Pemba", short: "BP", color: "#e4c83f", text: "#172318" }
+  { name: "Black Bulls", short: "ABB", color: "#000000", text: "#ffffff" },
+  { name: "Costa do Sol", short: "CDS", color: "#e6c02b", text: "#1a2619" },
+  { name: "Ferroviário de Maputo", short: "CFM", color: "#0b532c", text: "#ffffff" },
+  { name: "Ferroviário da Beira", short: "CFB", color: "#2adf1a8c", text: "#1a2619" },
+  { name: "Ferroviário de Nampula", short: "CFN", color: "#324b308c", text: "#ffffff" },
+  { name: "Ferroviário de Nacala", short: "FNA", color: "#a6e5c8", text: "#ffffff" },
+  { name: "Ferroviário de Lichinga", short: "CFL", color: "#4c6950", text: "#1a2619" },
+  { name: "UD Songo", short: "UDS", color: "#0a096e", text: "#ffffff" },
+  { name: "Liga Desportiva de Sofala", short: "LDS", color: "#f00e0e", text: "#1a2619" },
+  { name: "AD Vilankulo", short: "ADV", color: "#e98718", text: "#ffffff" },
+  { name: "AD Pemba", short: "ADP", color: "#136fe7", text: "#ffffff" },
+  { name: "Chingale de Tete", short: "CHT", color: "#584b05", text: "#172318" },
+  { name: "Maxaquene", short: "MAX", color: "#c515b6", text: "#ffffff" },
+  { name: "Baía de Pemba", short: "BPE", color: "#1b7092", text: "#172318" }
 ];
 
 const $ = id => document.getElementById(id);
