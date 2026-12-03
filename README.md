@@ -16,7 +16,7 @@ Uma partida alterna entre duas situações: o jogador remata e o computador defe
 
 Cada equipa dispõe de cinco cobranças na fase normal. Se o resultado permanecer empatado após as cinco rondas, a partida continua em **morte súbita**, até que uma equipa consiga vantagem no marcador.
 
-O jogo disponibiliza 14 equipas, identificadas por nomes, abreviaturas e cores, incluindo Black Bulls, Costa do Sol, Ferroviário de Maputo e UD Songo.
+O jogo disponibiliza 14 equipas, inspiradas nas equipas do Moçambola 2025/26.
 
 ### Remates
 
