@@ -1,58 +1,75 @@
 # DeryBall
 
-DeryBall é um jogo web de cobranças de grandes penalidades. O utilizador escolhe a sua equipa e o adversário, tenta marcar remates e defende as cobranças do computador.
+DeryBall é um jogo web de cobrança de grandes penalidades, no qual o jogador escolhe a sua equipa, enfrenta um adversário controlado pelo computador e disputa uma partida de futebol através de remates e defesas.
 
-O projecto é open source e utiliza uma interface adaptada a computador e dispositivos móveis.
+O projecto é open source, desenvolvido com tecnologias web e adaptado a computadores e dispositivos móveis.
+
+## Jogar online
+
+Jogue directamente no navegador, sem necessidade de instalação:
+
+**[Jogar DeryBall](https://aderitoandala.github.io/DeryBall/)**
 
 ## Descrição do projecto
 
-Uma partida alterna entre a vez de rematar e a vez de defender. Cada equipa dispõe de cinco cobranças durante a fase normal. Se houver empate no final das cinco cobranças, a partida continua em **morte súbita** até surgir uma diferença no resultado.
+Uma partida alterna entre duas situações: o jogador remata e o computador defende; depois, o computador remata e o jogador tenta defender.
 
-As equipas são apresentadas por nomes, abreviaturas e cores. São disponibilizadas 14 equipas na seleção, incluindo o Black Bulls, Costa do Sol, Ferroviário de Maputo e UD Songo.
+Cada equipa dispõe de cinco cobranças na fase normal. Se o resultado permanecer empatado após as cinco rondas, a partida continua em **morte súbita**, até que uma equipa consiga vantagem no marcador.
+
+O jogo disponibiliza 14 equipas, identificadas por nomes, abreviaturas e cores, incluindo Black Bulls, Costa do Sol, Ferroviário de Maputo e UD Songo.
 
 ### Remates
 
-Ao rematar, arraste a bola para a posição pretendida dentro da baliza. A baliza encontra-se organizada numa grelha de três linhas por três colunas:
+O jogador executa os remates através de um sistema de arrasto (*drag and drop*), direccionando a bola para a posição pretendida dentro da baliza.
 
-- três colunas: esquerda, centro e direita;
-- três linhas: superior, intermédia e inferior.
+A área da baliza está organizada numa grelha de três linhas por três colunas:
 
-O arrasto determina o destino e a potência do remate. Uma jogada deve ser arrastada a uma distância suficiente para ser considerada um remate. Também existe um botão `REMATAR`, que efectua uma cobrança normal em direção ao centro.
+- Colunas: esquerda, centro e direita.
+- Linhas: superior, intermédia e inferior.
+
+A direcção e a distância do arrasto determinam o destino e a potência do remate. É necessário efectuar um arrasto suficiente para que a jogada seja reconhecida como uma cobrança.
+
+Também existe o botão `REMATAR`, que permite efectuar um remate normal em direcção ao centro.
 
 ### Defesas
 
-Na vez do computador rematar, arraste as luvas para a zona onde pretende defender. O jogo utiliza a mesma grelha 3 × 3 da baliza:
+Quando o computador executa uma cobrança, o jogador utiliza as luvas para seleccionar a zona onde pretende defender.
 
-- na linha superior, a defesa precisa acertar a coluna e a altura;
-- nas linhas intermédia e inferior, basta acertar a coluna;
-- o mesmo comportamento é aplicado à coluna central.
-
-Se a bola entrar fora da baliza, o resultado pode ser `POR CIMA`, `BOLA AO LADO` ou `POSTE`, conforme a posição escolhida.
+O sistema utiliza a mesma grelha 3 × 3 da baliza. A eficácia da defesa depende da correspondência entre a posição seleccionada e a trajectória da bola, de acordo com as regras implementadas no jogo.
 
 ### Partida e resultado
 
-O marcador, a ronda e o histórico das cobranças são apresentados durante o jogo. Depois de cinco cobranças por equipa, empate no placar ativa a morte súbita. O vencedor é anunciado no ecrã final.
+Durante a partida, o jogador pode acompanhar:
 
-O projecto inclui efeitos sonoros e música ambiente, com um botão para ativar ou desativar o som.
+- O marcador das duas equipas.
+- A ronda actual.
+- O histórico das cobranças e os respectivos resultados.
+- O estado de cada tentativa, incluindo golos, defesas e remates para fora.
+
+Após a fase normal, um empate activa a morte súbita. No final, o jogo apresenta o resultado e identifica o vencedor.
+
+O DeryBall inclui música ambiente e efeitos sonoros, com controlos para activar ou desactivar o som.
 
 ## Tecnologias utilizadas
 
-O projecto funciona no navegador com tecnologias web estáticas:
+O DeryBall utiliza tecnologias web estáticas, sem frameworks ou dependências externas.
 
-- **HTML5**: estrutura da aplicação em `index.html`;
-- **CSS**: apresentação visual, animações e adaptação a dispositivos móveis em `style.css`;
-- **JavaScript**: seleção de equipas, controlo dos arrastos, pontuação, turnos, animações e áudio em `script.js`;
-- **Web App Manifest**: identificação e apresentação como aplicação através de `site.webmanifest`;
-- **Service Worker**: cache do ficheiro principal e dos recursos utilizados pela aplicação em `service-worker.js`;
-- **Audio Web API**: efeitos sonoros gerados pela aplicação;
-- **Elementos `<audio>`**: música ambiental e música de resultado em `assets/audio/`.
+| Tecnologia / Recurso | Utilização |
+|---|---|
+| HTML5 | Estrutura da aplicação (`index.html`). |
+| CSS | Interface, animações e adaptação a diferentes ecrãs (`style.css`). |
+| JavaScript | Lógica do jogo, controlos, pontuação, animações e áudio (`script.js`). |
+| Web App Manifest | Configuração da aplicação instalável (`site.webmanifest`). |
+| Service Worker | Gestão de cache e recursos disponíveis offline (`service-worker.js`). |
+| Web Audio API | Geração e reprodução de efeitos sonoros. |
+| HTML Audio | Reprodução de música ambiente e música de resultado. |
 
-Não existem dependências externas, gestores de pacotes, frameworks ou processo de compilação configurados no repositório.
+Não existe um processo de compilação, instalação de pacotes ou configuração de dependências para executar o projecto.
 
 ### Estrutura do projecto
 
 ```text
-.
+DeryBall/
 ├── index.html
 ├── style.css
 ├── script.js
@@ -73,114 +90,160 @@ Não existem dependências externas, gestores de pacotes, frameworks ou processo
 
 ## Como jogar
 
-### Iniciar uma partida
+### 1. Iniciar uma partida
 
 1. Abra o DeryBall.
-2. Escolha a sua equipa no campo `A TUA EQUIPA`.
-3. Escolha o adversário no campo `ADVERSÁRIO`.
-4. Prima `COMEÇAR JOGO`.
-5. Não é possível iniciar uma partida com as duas equipas iguais.
+2. Seleccione a sua equipa no campo `A TUA EQUIPA`.
+3. Seleccione o adversário no campo `ADVERSÁRIO`.
+4. Prima `COMEÇAR JOGO` para iniciar a partida.
 
-### Rematar
+Não é permitido seleccionar a mesma equipa para os dois lados.
 
-Na vez `A TUA VEZ`:
+### 2. Rematar
 
-- em computador, arraste a bola com o rato para a posição pretendida;
-- em dispositivo móvel, toque e arraste a bola com o dedo;
-- leve a bola em direção à área da baliza correspondente à zona pretendida;
-- solte após um arrasto suficiente.
+Quando aparecer a indicação `A TUA VEZ`:
 
-Também é possível premir o botão `REMATAR` para efectuar um remate normal ao centro.
+- **Computador:** utilize o rato para arrastar a bola até à zona pretendida da baliza.
+- **Dispositivo móvel:** toque na bola e arraste-a com o dedo até à zona pretendida.
+- Solte a bola depois de efectuar um arrasto suficiente para executar a cobrança.
 
-### Defender
+Em alternativa, utilize o botão `REMATAR` para efectuar uma cobrança normal em direcção ao centro.
 
-Quando aparecer `COMPUTADOR`:
+### 3. Defender
 
-- arraste as luvas até à zona onde pretende defender;
-- em computador, utilize o rato;
-- em dispositivo móvel, utilize o toque;
-- prima `DEFENDER` ou solte a defesa arrastada, conforme o dispositivo e o fluxo do controlo.
+Quando chegar a vez do computador rematar:
 
-### Acompanhar o jogo
+- Arraste as luvas até à zona onde pretende defender.
+- No computador, utilize o rato.
+- No telemóvel, utilize o toque.
 
-O painel superior apresenta o marcador e a ronda. Os pontos abaixo da área de jogo indicam as cobranças já realizadas e o resultado de cada uma. Depois da etapa normal, empate no marcador inicia a morte súbita.
+O botão `DEFENDER` também permite executar a acção de defesa, de acordo com o fluxo de controlo implementado no jogo.
 
-O ecrã final apresenta o resultado da partida e permite iniciar novamente.
+### 4. Acompanhar o resultado
+
+Durante a partida, acompanhe o marcador e a ronda no painel superior.
+
+Os indicadores abaixo da área de jogo apresentam o histórico das cobranças realizadas e os respectivos resultados.
+
+Após cinco cobranças por equipa, um empate activa a morte súbita. O jogo termina quando uma equipa obtém vantagem depois de ambas terem tido oportunidade de cobrar na ronda correspondente.
+
+O ecrã final apresenta o resultado e permite iniciar uma nova partida.
 
 ## Executar localmente
 
-O jogo não requer instalação de dependências nem compilação.
+O DeryBall não necessita de instalação de dependências nem de compilação.
 
-### Abrir o ficheiro directamente
+### Abrir directamente no navegador
 
-Pode abrir `index.html` directamente num navegador. Esta forma permite utilizar a maior parte do jogo, mas o navegador pode restringir algumas funcionalidades PWA, como o Service Worker.
+Pode abrir o ficheiro `index.html` directamente num navegador.
+
+Esta opção permite utilizar as funcionalidades principais do jogo, mas algumas funcionalidades PWA, nomeadamente o Service Worker, podem não funcionar devido às restrições de segurança dos navegadores.
 
 ### Utilizar um servidor HTTP local
 
-Para obter o comportamento completo, incluindo PWA e cache offline, execute um servidor HTTP na raiz do projecto.
+Para testar o comportamento completo da aplicação, incluindo o Service Worker e as funcionalidades PWA, recomenda-se utilizar um servidor HTTP local.
 
-Com Python instalado:
+Com Python instalado, execute na raiz do projecto:
 
 ```bash
-cd /caminho/para/DeryBall
 python -m http.server 8000
 ```
 
-Depois abra `http://localhost:8000/` no navegador.
+Depois, abra o seguinte endereço no navegador:
 
-O Service Worker só é registado em contextos seguros: `localhost` ou HTTPS.
+```text
+http://localhost:8000/
+```
 
-### Instalar como aplicação
+O Service Worker requer um contexto seguro, como HTTPS ou localhost.
 
-Quando suportado pelo navegador, o botão `Instalar aplicação` aparece no ecrã inicial.
+## Instalar como aplicação
 
-- Em navegadores Android compatíveis com Chrome, procure `Instalar aplicação` ou `Adicionar ao ecrã principal` no menu do navegador.
-- Num iPhone ou iPad, o Safari mostra `Adicionar ao ecrã principal`; abra o menu `Partilhar` e seleccione essa opção.
-- A disponibilidade depende do navegador, da plataforma e das condições PWA.
+O DeryBall inclui recursos PWA que permitem a sua instalação em dispositivos e navegadores compatíveis.
+
+- **Android:** através do Chrome ou de outro navegador compatível, utilize a opção `Instalar aplicação` ou `Adicionar ao ecrã principal`.
+- **iOS e iPadOS:** abra o DeryBall no Safari, seleccione `Partilhar` e depois `Adicionar ao ecrã principal`.
+- **Computador:** quando suportado pelo navegador, utilize a opção de instalação disponibilizada na interface ou no menu do navegador.
+
+A disponibilidade da instalação depende do navegador e do cumprimento dos requisitos PWA.
+
+O funcionamento offline depende também dos recursos efectivamente armazenados em cache pelo Service Worker.
 
 ## Como contribuir
 
-As contribuições são bem-vindas.
+As contribuições são bem-vindas! Pode ajudar a melhorar o DeryBall através de correcções, melhorias visuais, optimização dos controlos ou novas funcionalidades.
 
-1. Faça fork do repositório.
-2. Clone o seu fork para o computador:
+### Processo de contribuição
 
-   ```bash
-   git clone https://github.com/aderitoandala/DeryBall.git
-   cd DeryBall
-   ```
+**1. Faça fork do repositório**
 
-3. Crie uma branch para a alteração:
+Crie uma cópia do projecto na sua conta GitHub.
 
-   ```bash
-   git switch -c nome-da-alteracao
-   ```
+**2. Clone o seu fork**
 
-4. Implemente a alteração nos ficheiros HTML, CSS ou JavaScript existentes.
-5. Teste o funcionamento:
-   - no computador;
-   - num dispositivo móvel ou através das ferramentas responsivas do navegador;
-   - em uma partida normal;
-   - em empate e morte súbita;
-   - no remate e na defesa;
-   - nos resultados de golo, defesa, poste e bola fora.
-6. Faça commit das alterações:
+```bash
+git clone https://github.com/aderitoandala/DeryBall.git
+cd DeryBall
+```
 
-   ```bash
-   git add README.md
-   git commit -m "Descreve claramente a alteração"
-   ```
+**3. Crie uma branch**
 
-7. Envie a branch para o seu fork:
+Utilize uma branch específica para a alteração que pretende implementar:
 
-   ```bash
-   git push origin nome-da-alteracao
-   ```
+```bash
+git switch -c nome-da-alteracao
+```
 
-8. Abra um Pull Request com uma descrição clara do problema resolvido e da forma como foi testado.
+**4. Implemente as alterações**
 
-Mantenha o código simples e legível, respeite a organização existente e evite novas dependências sem uma necessidade clara. Alterações visuais devem preservar a adaptação para ecrãs pequenos.
+Trabalhe nos ficheiros existentes, respeitando a organização e as tecnologias utilizadas no projecto.
+
+**5. Teste as alterações**
+
+Antes de submeter a contribuição, verifique o funcionamento:
+
+- Em computadores e dispositivos móveis.
+- Durante uma partida normal.
+- Em situações de empate e morte súbita.
+- Nos controlos de remate e defesa.
+- Nos diferentes resultados das cobranças.
+- Na reprodução de música e efeitos sonoros.
+- No funcionamento offline, quando aplicável.
+
+**6. Faça commit das alterações**
+
+```bash
+git add .
+git commit -m "Descreve claramente a alteração"
+```
+
+**7. Envie a branch para o seu fork**
+
+```bash
+git push origin nome-da-alteracao
+```
+
+**8. Abra um Pull Request**
+
+Submeta um Pull Request para o repositório original, descrevendo as alterações efectuadas, o problema resolvido e os testes realizados.
+
+### Orientações para contribuir
+
+- Mantenha o código simples, organizado e legível.
+- Respeite a estrutura e as convenções existentes.
+- Evite dependências externas desnecessárias.
+- Preserve a compatibilidade com computadores e dispositivos móveis.
+- Teste as funcionalidades existentes antes de submeter alterações.
+- Apresente descrições claras nos commits e Pull Requests.
+
+## Reportar problemas
+
+Encontrou um erro ou tem uma sugestão para melhorar o DeryBall?
+
+Pode abrir uma [Issue no GitHub](https://github.com/aderitoandala/DeryBall/issues), descrevendo o problema, os passos para o reproduzir e, se possível, incluindo capturas de ecrã.
 
 ## Licença
 
-O projecto está licenciado nos termos da [Licença MIT](LICENSE).
+O DeryBall é distribuído sob os termos da **Licença MIT**.
+
+Consulte o ficheiro [LICENSE](LICENSE) para conhecer as condições de utilização, modificação e distribuição do projecto.
