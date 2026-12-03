@@ -473,7 +473,7 @@ function render() {
     game.turn === "home" ? "A TUA VEZ" : "COMPUTADOR";
 
   $("instruction").textContent = game.turn === "home"
-    ? "Aponta ao alvo: acima = por cima, fora = ao lado, rente ao poste = poste"
+    ? "Arrasta a bola para o lado pretendido"
     : "Arrasta as luvas para defender";
 
   actionBtn.innerHTML = game.turn === "home"
@@ -700,9 +700,14 @@ function zoneCoordinates(zone) {
 }
 
 function targetZoneFromGlove(x, y) {
-  const horizontal = x < 43 ? "left" : x > 57 ? "right" : "center";
-  const vertical = y < 12 ? "top" : y < 19 ? "middle" : "bottom";
-  return `${vertical}-${horizontal}`;
+  const bounds = getGoalBounds();
+  const column = Math.max(0, Math.min(2,
+    Math.floor((x - bounds.left) / bounds.width * 3)
+  ));
+  const row = Math.max(0, Math.min(2,
+    Math.floor((y - bounds.top) / bounds.height * 3)
+  ));
+  return zoneName(row, column);
 }
 
 function updateActiveShotZone(zone) {
@@ -717,6 +722,14 @@ function xDirection(zone) {
   if (zone === "left") return 34;
   if (zone === "right") return 66;
   return 50;
+}
+
+function keeperCanSave(shotZone, saveZone) {
+  const sameDirection = xDirection(shotZone) === xDirection(saveZone);
+  const sameHeight = shotZone.split("-")[0] === saveZone.split("-")[0];
+  const upperRowShot = shotZone.startsWith("top-");
+
+  return sameDirection && (sameHeight || !upperRowShot);
 }
 
 function yDirection(zone) {
@@ -767,7 +780,7 @@ function shootUser(intendedZone, power = 0.7, targetX = 50, targetY = 10) {
   const saveZone = predictKeeperZone();
 
   if (!result) {
-    result = actualZone === saveZone ? "save" : "goal";
+    result = keeperCanSave(actualZone, saveZone) ? "save" : "goal";
   }
 
   const scored = result === "goal";
@@ -872,7 +885,7 @@ function defendComputer() {
   const shot = chooseComputerShotZone();
 
   const wide = Math.random() < 0.08;
-  const scored = !wide && shot !== userSave;
+  const scored = !wide && !keeperCanSave(shot, userSave);
 
   ball.style.left = "50%";
   ball.style.top = "73%";
